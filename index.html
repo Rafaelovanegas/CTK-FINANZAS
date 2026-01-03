@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>CTK-FINANCE OMEGA | KALVO XK-69</title>
+  <meta name="description" content="Orquestador Patrimonial Total - Experto Financiero de Grado Institucional" />
+
+  <!-- PWA Meta Tags -->
+  <meta name="theme-color" content="#d4af37">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="CTK-FINANCE">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="apple-touch-icon" href="/icons/icon-192.png">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="/src/style.css" />
+
+  <!-- Service Worker Registration -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js')
+          .then(reg => console.log('🧠 CTK-FINANCE SW registered'))
+          .catch(err => console.log('SW registration failed:', err));
+      });
+    }
+  </script>
+</head>
+
+<body>
+  <div id="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-brand">
+        <div class="logo-container">
+          <div class="logo-icon">🧠</div>
+          <div class="logo-text">
+            <span class="logo-main">CTK-FINANCE <span class="omega">OMEGA</span></span>
+            <span class="logo-sub">KALVO XK-69 • CEREBRO TOTAL</span>
+          </div>
+        </div>
+        <div class="header-status">
+          <span class="status-dot"></span>
+          <span class="status-text">SISTEMA ACTIVO</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Layout -->
+    <main class="main-container">
+      <!-- Sidebar Dashboard -->
+      <aside class="sidebar">
+        <div class="sidebar-section">
+          <h3 class="sidebar-title">📊 MERCADOS EN VIVO</h3>
+          <div class="market-grid" id="marketGrid">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <div class="sidebar-section">
+          <h3 class="sidebar-title">📈 INDICADORES</h3>
+          <div class="indicators" id="indicators">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <div class="sidebar-section">
+          <h3 class="sidebar-title">🎯 VERTICALES</h3>
+          <div class="verticals">
+            <div class="vertical-chip active">Bursátil</div>
+            <div class="vertical-chip">Cripto</div>
+            <div class="vertical-chip">Renta Fija</div>
+            <div class="vertical-chip">Alternativos</div>
+          </div>
+        </div>
+
+        <div class="sidebar-section mexico-alert">
+          <h3 class="sidebar-title">🇲🇽 ALERTA MÉXICO 2026</h3>
+          <div class="alert-box">
+            <div class="alert-icon">⚠️</div>
+            <div class="alert-text">
+              <strong>Revisión T-MEC</strong>
+              <span>Fragilidad MXN vs USD elevada</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Chat Area -->
+      <section class="chat-area">
+        <div class="chat-messages" id="chatMessages">
+          <!-- Welcome Message -->
+          <div class="message system-message">
+            <div class="message-avatar">🧠</div>
+            <div class="message-content">
+              <div class="message-header">
+                <span class="message-author">KALVO XK-69</span>
+                <span class="message-time">Sistema Inicializado</span>
+              </div>
+              <div class="message-body welcome-body">
+                <p class="welcome-title">ORQUESTADOR PATRIMONIAL TOTAL ACTIVADO</p>
+                <p>Soy tu experto de grado institucional en:</p>
+                <ul class="expertise-list">
+                  <li><span class="tag bursatil">📈 Mercados Bursátiles</span> Equity, ETFs, Opciones, Futuros</li>
+                  <li><span class="tag cripto">🪙 Cripto-Ecosistema</span> DeFi, Layer 1/2, RWA, On-chain</li>
+                  <li><span class="tag renta">💵 Renta Fija</span> CETES, Treasuries, Bonos Corporativos</li>
+                  <li><span class="tag alternativo">🏢 Activos Alternativos</span> FIBRAs, Commodities, Private Equity
+                  </li>
+                </ul>
+                <div class="protocol-badge">
+                  <span>PROTOCOLO CTK ACTIVO</span>
+                  <span class="separator">|</span>
+                  <span>HONESTIDAD RADICAL</span>
+                  <span class="separator">|</span>
+                  <span>DESTRUCTOR DE NARRATIVAS</span>
+                </div>
+                <p class="activation-phrase">"Vamos a construir algo extraordinario. ¿Cuál es la misión de hoy?"</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Input Area -->
+        <div class="chat-input-area">
+          <div class="input-container">
+            <textarea id="userInput" class="chat-input" placeholder="Describe tu consulta financiera..."
+              rows="1"></textarea>
+            <button id="sendBtn" class="send-btn">
+              <span class="send-icon">→</span>
+              <span class="send-text">EJECUTAR</span>
+            </button>
+          </div>
+          <div class="input-hints">
+            <span class="hint">💡 Ejemplos: "Analiza BTC vs Oro" • "Estrategia defensiva para 2026" • "Dónde resguardar
+              liquidez en MXN"</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Tribunal Modal -->
+    <div id="tribunalModal" class="modal hidden">
+      <div class="modal-overlay"></div>
+      <div class="modal-content tribunal-content">
+        <div class="tribunal-header">
+          <span class="tribunal-icon">⚖️</span>
+          <h2>MODO TRIBUNAL ACTIVADO</h2>
+          <p>Detección de posible autoengaño. Responde las siguientes preguntas antes de continuar.</p>
+        </div>
+        <div class="tribunal-questions" id="tribunalQuestions">
+          <!-- Populated by JS -->
+        </div>
+        <div class="tribunal-actions">
+          <button id="tribunalSubmit" class="btn-tribunal">ENVIAR RESPUESTAS</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+
+</html>
